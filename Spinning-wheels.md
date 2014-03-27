@@ -38,7 +38,7 @@ into:
 * numpy (package name)
 * 1.8.0 (package version)
 * cp27 (CPython 2.7 - Python version)
-* none (Python ABI number - only applies to Pythons >= 3
+* none (Python ABI number - only applies to Pythons >= 3)
 * macosx_10_6_intel (platform tag)
 
 The platform tag comes from the output of `python -c "import distutils.util;
@@ -107,8 +107,9 @@ Python.org wheels are safe to distribute because:
 In fact, because it is possible to work out which wheels are compatible
 between Pythons, Min Ragan-Kelley proposed that pip should recognize that
 prior SDKs match later OSX versions, and fat binaries should match sensible
-single architectures [PR](https://github.com/pypa/pip/pull/1465) and
-[discussion](https://mail.python.org/pipermail/distutils-sig/2014-March/023977.html). This may get accepted into mainline pip.
+single architectures ([PR](https://github.com/pypa/pip/pull/1465) and
+[discussion](https://mail.python.org/pipermail/distutils-sig/2014-March/023977.html)).
+This may get accepted into mainline pip.
 
 ## So - nothing can go wrong with OSX binary wheels?
 
@@ -169,7 +170,7 @@ wheels built against different C++ runtime libraries.  Min RK [couldn't make
 this problem
 happen](https://github.com/pypa/pip/pull/1465#issuecomment-36958931) with
 test-cases, so we are currently working on the assumption that this is not an
-issue.
+issue.  Obviously it doesn't come up if you're not using C++.
 
 ## The answer is always the same - test
 
