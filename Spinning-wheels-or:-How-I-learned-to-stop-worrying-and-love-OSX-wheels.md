@@ -32,7 +32,7 @@ and the ``.whl`` extension.  The platform tag comes from the output of ``python 
 * 10_6 (the version of the SDK used to compile Python)
 * intel (short-hand for a fat binary containing x86_64 and i386 objects)
 
-At the moment , for pip to accept to the wheel as matching its own platform, these values have to match exactly.  Meaning, that the Python running pip on the installing machine has to have a value from ``distutils.util.get_platform()`` that matches ``macosx_10_6_intel`` exactly.
+At the moment , for pip to accept to the wheel as matching its own platform, these values have to match exactly.  Meaning, that the Python running pip on the installing machine has to have a value from ``distutils.util.get_platform()`` that matches ``macosx_10_6_intel`` exactly (after converting dots and dashes to underscores).
 
 Here are some values of ``distutils.util.get_platform()`` for different Pythons on OSX:
 
