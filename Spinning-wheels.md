@@ -43,12 +43,18 @@ into:
 
 The platform tag comes from the output of `python -c "import distutils.util;
 print(distutils.util.get_platform())"` on the platform *building* the wheel.
-In our case this was Python 2.7 from a Python.org binary installer on an OSX
-10.9 machine.  The OSX platform tag further breaks down to:
+I built the wheel `numpy-1.8.0-cp27-none-macosx_10_6_intel.whl`. with Python
+2.7 from a Python.org binary installer on an OSX 10.9 machine.  The OSX
+platform tag further breaks down to:
 
 * macosx
-* 10_6 (the version of the SDK used to compile Python)
-* intel (short-hand for a fat binary containing x86_64 and i386 objects)
+* 10\_6 (the version of the SDK used to compile Python)
+* intel (short-hand for a fat binary containing x86\_64 and i386 objects)
+
+As you see, the SDK part of the tag is not from the OSX running on the machine
+I was building from but from the distutils configuration on the Python I was
+building for. In this case I was building for a Python.org binary, and that
+Python.org binary gave `macosx-10.6-intel` from distutils `get_platform()`.
 
 At the moment, for pip to accept to the wheel as matching its own platform,
 these values have to match exactly.  Meaning, that the Python running pip on
@@ -62,14 +68,14 @@ Here are some values of ``distutils.util.get_platform()`` for different Pythons 
 | --------------|----------------|-------------|--------------------|
 | Python.org    | 2.7            | 10.9        | macosx-10.6-intel  |
 | System Python | 2.7            | 10.9        | macosx-10.9-intel  |
-| Macports      | 2.7            | 10.9        | macosx-10.9-x86_64 |
-| Homebrew      | 2.7            | 10.9        | macosx-10.9-x86_64 |
+| Macports      | 2.7            | 10.9        | macosx-10.9-x86\_64 |
+| Homebrew      | 2.7            | 10.9        | macosx-10.9-x86\_64 |
 | Python.org    | 3.4            | 10.9        | macosx-10.6-intel  |
 | Python.org    | 2.7            | 10.7        | macosx-10.6-intel  |
 | System Python | 2.7            | 10.7        | macosx-10.7-intel  |
 
 You get the idea.  Python.org Pythons all use the 10.6 SDK, and have fat
-(x86_64 and i386) architecture in them.  System Pythons use the SDK for the
+(x86\_64 and i386) architecture in them.  System Pythons use the SDK for the
 OSX they ship with, and also have fat architecture.  Homebrew and Macports
 Python have the SDK for the OSX they are installing on, and x86_64
 architecture only.
@@ -101,7 +107,8 @@ Python.org wheels are safe to distribute because:
 In fact, because it's possible to work out which wheels are compatible between
 Pythons, Min Ragan-Kelley proposed that pip should recognize that prior SDKs
 match later OSX versions, and fat binaries should match sensible single
-architectures [PR]() and [discussion](https://mail.python.org/pipermail/distutils-sig/2014-March/023977.html).
+architectures [PR](https://github.com/pypa/pip/pull/1465) and
+[discussion](https://mail.python.org/pipermail/distutils-sig/2014-March/023977.html).  The 
 
 ## The risk
 
