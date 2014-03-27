@@ -48,7 +48,9 @@ Here are some values of ``distutils.util.get_platform()`` for different Pythons 
 
 You get the idea.  Python.org Pythons all use the 10.6 SDK, and have fat (x86_64 and i386) architecture in them.  System Pythons use the SDK for the OSX they ship with, and also have fat architecture.  Homebrew and Macports Python have the SDK for the OSX they are installing on, and x86_64 architecture only.
 
-This tells us two things. First - wheels built with Python.org Python will have platform tags that *only* match other Python.org Python installations. So, at the moment, pip won't install them into system Python (wrong SDK) or homebrew or macports Python (wrong SDK and different architecture).  Second, that the Python.org wheels will in fact have the correct architecture and compatible SDK for all the other Pythons listed.  Why?  Because having a fat binary includes x86_64, so is compatible with x86_64-only builds.  And because stuff compiled with the 10.6 SDK should also be compatible with stuff built against later SDK versions (up to and including 10.9).
+This tells us two things. First - wheels built with Python.org Python will have platform tags that *only* match other Python.org Python installations. So, at the moment, pip won't install them into system Python (wrong SDK) or homebrew or macports Python (wrong SDK and different architecture).  Second, the Python.org wheels will in fact have the correct architecture and compatible SDK for all the other Pythons listed.  Why?  Because having a fat binary includes having x86_64, so is compatible with x86_64-only builds.  Stuff compiled with the 10.6 SDK should also be compatible with stuff built against later SDK versions (up to and including 10.9). You can demonstrate this to yourself by renaming the wheel above to - for example - `numpy-1.8.0-cp27-none-macosx_10_9_x86_64.whl` and then installing into a homebrew python on OSX 10.9.  Sure enough, it installs, imports and tests without problem.
+
+##  The safety
 
 So, Python.org wheels are safe to distribute because:
 
@@ -59,7 +61,7 @@ So, Python.org wheels are safe to distribute because:
 
 Of course, it is possible to build a wheel that won't work on all machines.  There have been rumors of binaries built on later OSX versions with the 10.6 SDK, that don't in fact run on 10.6.  I personally haven't come across this.  Asking around, I don't know of an instance of a binary built on a 10.6 machine with 10.6 SDK, that won't run on later OSX versions, but I'm happy to hear otherwise.
 
-It's also possible to distribute wheels that depend on other dynamic libraries that aren't available on the machine you're installing on.
+It's also possible to distribute wheels that depend on other dynamic libraries that aren't available on the machine you're installing on.  For example, scipy builds by default depend on the Fortran run-time dynamic libraries, that are installed somewhere else on the system.  If you naively distribute a wheel linking to these, and try and install on a machine without the libraries, you'll get an error when you try to import the compiled code.  You can check and fix this with the [delocate utility](https://github.com/matthew-brett/delocate), but it isn't usually necessary; most simple Python extensions only depend on OSX system libraries in `/usr/lib` or `/System` that are available across OSX versions. 
 
 
 https://github.com/pypa/pip/pull/1465
