@@ -12,11 +12,64 @@ Some projects that already have such wheels are:
 * [gnureadline](https://pypi.python.org/pypi/gnureadline/6.2.5)
 * [numpy](https://pypi.python.org/pypi/numpy)
 
-"Matching binary wheels" are wheels with a filename that matches pip's Python version, Python ABI version, and the [platform tag](http://legacy.python.org/dev/peps/pep-0425/#platform-tag).
+"Matching binary wheels" are wheels with a filename that matches the installing pip's Python version, Python ABI version, and the [platform tag](http://legacy.python.org/dev/peps/pep-0425/#platform-tag).
 
 At first, [some worried](https://github.com/pypa/pip/pull/1278) that this tag system might cause trouble for people installing OSX binary wheels into unusual Python versions, such as homebrew and macports.
 
-This proved not to be the case, because of the values of the platform tag on these versions.
+In practice though, the platform tag does a good job of preventing pip from installing a wheel that won't work.
+
+Here's an example wheel filename: `numpy-1.8.0-cp27-none-macosx_10_6_intel.whl`.  The name splits at dashes into:
+
+* numpy (package name)
+* 1.8.0 (package version)
+* cp27 (CPython 2.7 - Python version)
+* none (Python ABI number - only applies to Pythons >= 3
+* macosx_10_6_intel (platform tag)
+
+and the ``.whl`` extension.  The platform tag comes from the output of ``python -c "import distutils.util; print(distutils.util.get_platform())"`` on the platform *building* the wheel.  In our case this was Python 2.7 from a Python.org binary installer on an OSX 10.9 machine.  The OSX platform tag further breaks down to:
+
+* macosx
+* 10_6 (the version of the SDK used to compile Python)
+* intel (short-hand for a fat binary containing x86_64 and i386 objects)
+
+At the moment , for pip to accept to the wheel as matching its own platform, these values have to match exactly.  Meaning, that the Python running pip on the installing machine has to have a value from ``distutils.util.get_platform()`` that matches ``macosx_10_6_intel`` exactly.
+
+Here are some values of ``distutils.util.get_platform()`` for different Pythons on OSX:
+
+| Python source | Python version | OSX version | ``get_platform()`` |
+| --------------|----------------|-------------|--------------------|
+| Python.org    | 2.7            | 10.9        | macosx-10.6-intel  |
+| System Python | 2.7            | 10.9        | macosx-10.9-intel  |
+| Macports      | 2.7            | 10.9        | macosx-10.9-x86_64 |
+| Homebrew      | 2.7            | 10.9        | macosx-10.9-x86_64 |
+| Python.org    | 3.4            | 10.9        | macosx-10.6-intel  |
+| Python.org    | 2.7            | 10.7        | macosx-10.6-intel  |
+| System Python | 2.7            | 10.7        | macosx-10.7-intel  |
+
+You get the idea.  Python.org Pythons all use the 10.6 SDK, and have fat (x86_64 and i386) architecture in them.  System Pythons use the SDK for the OSX they ship with, and also have fat architecture.  Homebrew and Macports Python have the SDK for the OSX they are installing on, and x86_64 architecture only.
+
+This tells us two things. First - wheels built with Python.org Python will have platform tags that *only* match other Python.org Python installations. So, at the moment, pip won't install them into system Python (wrong SDK) or homebrew or macports Python (wrong SDK and different architecture).  Second, that the Python.org wheels will in fact have the correct architecture and compatible SDK for all the other Pythons listed.  Why?  Because having a fat binary includes x86_64, so is compatible with x86_64-only builds.  And because stuff compiled with the 10.6 SDK should also be compatible with stuff built against later SDK versions (up to and including 10.9).
+
+So, Python.org wheels are safe to distribute because:
+
+1. pip will only install the wheel into a Python.org Python by default and
+2. The architecture and SDK versions are in fact compatible with system Python, homebrew Python and macports   Python.
+
+## The risk
+
+Of course, it is possible to build a wheel that won't work on all machines.  There have been rumors of binaries built on later OSX versions with the 10.6 SDK, that don't in fact run on 10.6.  I personally haven't come across this.  Asking around, I don't know of an instance of a binary built on a 10.6 machine with 10.6 SDK, that won't run on later OSX versions, but I'm happy to hear otherwise.
+
+It's also possible to distribute wheels that depend on other dynamic libraries that aren't available on the machine you're installing on.
+
+
+https://github.com/pypa/pip/pull/1465
+
+
+https://github.com/pypa/pip/pull/1465
+
+
+
+The Python version and Python ABI number ensure that extensions in the wheel can only be installed by Pythons with matching ABIs.
 
 [3] https://github.com/pypa/pip/pull/1465
 [4] http://legacy.python.org/dev/peps/pep-0425/#compressed-tag-sets
