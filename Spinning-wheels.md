@@ -58,7 +58,7 @@ was building for. In this case I was building for a Python.org binary, and
 that Python.org binary gave `macosx-10.6-intel` from distutils
 `get_platform()`.
 
-At the moment, for pip to accept to the wheel as matching its own platform,
+At the moment, for pip to accept the wheel as matching its own platform,
 these values have to match exactly.  Meaning, that the Python running pip on
 the installing machine has to have a value from
 ``distutils.util.get_platform()`` that matches ``macosx_10_6_intel`` exactly
