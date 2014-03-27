@@ -18,7 +18,7 @@ Some projects that already have such wheels are:
 * [gnureadline](https://pypi.python.org/pypi/gnureadline/6.2.5)
 * [numpy](https://pypi.python.org/pypi/numpy)
 
-## Will pip give me a broken wheel?
+## Question: will pip give me a broken wheel?
 
 "Matching binary wheels" are wheels with a filename that matches the
 installing pip's Python version, Python ABI version, and the [platform
@@ -43,18 +43,20 @@ into:
 
 The platform tag comes from the output of `python -c "import distutils.util;
 print(distutils.util.get_platform())"` on the platform *building* the wheel.
-I built the wheel `numpy-1.8.0-cp27-none-macosx_10_6_intel.whl`. with Python
-2.7 from a Python.org binary installer on an OSX 10.9 machine.  The OSX
-platform tag further breaks down to:
+I ([MB](http://matthew.dynevor.org) built the wheel
+`numpy-1.8.0-cp27-none-macosx_10_6_intel.whl`. with Python 2.7 from a
+Python.org binary installer on an OSX 10.9 machine.  The OSX platform tag
+further breaks down to:
 
 * macosx
 * 10\_6 (the version of the SDK used to compile Python)
 * intel (short-hand for a fat binary containing x86\_64 and i386 objects)
 
 As you see, the SDK part of the tag is not from the OSX running on the machine
-I was building from but from the distutils configuration on the Python I was
-building for. In this case I was building for a Python.org binary, and that
-Python.org binary gave `macosx-10.6-intel` from distutils `get_platform()`.
+I (MB) was building from but from the distutils configuration on the Python I
+was building for. In this case I was building for a Python.org binary, and
+that Python.org binary gave `macosx-10.6-intel` from distutils
+`get_platform()`.
 
 At the moment, for pip to accept to the wheel as matching its own platform,
 these values have to match exactly.  Meaning, that the Python running pip on
@@ -94,7 +96,7 @@ this to yourself by renaming the wheel above to - for example -
 homebrew python on OSX 10.9.  Sure enough, it installs, imports and tests
 without problem.
 
-## 
+## Answer: no, pip will be very careful to give you a matching wheel
 
 Python.org wheels are safe to distribute because:
 
@@ -102,32 +104,85 @@ Python.org wheels are safe to distribute because:
 2. The architecture and SDK versions are in fact compatible with system
    Python, homebrew Python and macports Python.
 
-## The future
+In fact, because it is possible to work out which wheels are compatible
+between Pythons, Min Ragan-Kelley proposed that pip should recognize that
+prior SDKs match later OSX versions, and fat binaries should match sensible
+single architectures [PR](https://github.com/pypa/pip/pull/1465) and
+[discussion](https://mail.python.org/pipermail/distutils-sig/2014-March/023977.html). This may get accepted into mainline pip.
 
-In fact, because it's possible to work out which wheels are compatible between
-Pythons, Min Ragan-Kelley proposed that pip should recognize that prior SDKs
-match later OSX versions, and fat binaries should match sensible single
-architectures [PR](https://github.com/pypa/pip/pull/1465) and
-[discussion](https://mail.python.org/pipermail/distutils-sig/2014-March/023977.html).  The 
+## So - nothing can go wrong with OSX binary wheels?
 
-## The risk
+Strange to say, things can go wrong with wheels as for any binary
+distribution.  Here are some things that can go wrong, and how to fix them:
 
-Of course, it is possible to build a wheel that won't work on all machines.  There have been rumors of binaries built on later OSX versions with the 10.6 SDK, that don't in fact run on 10.6.  I personally haven't come across this.  Asking around, I don't know of an instance of a binary built on a 10.6 machine with 10.6 SDK, that won't run on later OSX versions, but I'm happy to hear otherwise.
+### Linking to external libraries that some machines do not have
 
-It's also possible to distribute wheels that depend on other dynamic libraries that aren't available on the machine you're installing on.  For example, scipy builds by default depend on the Fortran run-time dynamic libraries, that are installed somewhere else on the system.  If you naively distribute a wheel linking to these, and try and install on a machine without the libraries, you'll get an error when you try to import the compiled code.  You can check and fix this with the [delocate utility](https://github.com/matthew-brett/delocate), but it isn't usually necessary; most simple Python extensions only depend on OSX system libraries in `/usr/lib` or `/System` that are available across OSX versions. 
+All Python extensions link against OSX system libraries, but these are
+carefully managed to be ABI compatible between OSX versions, and you should
+not run into problems with these.
 
+You can use the [delocate utility](https://github.com/matthew-brett/delocate)
+to check which libraries you are linking against.  For example, this is the
+result of running `delocate-listdeps --all` on a [binary wheel](https://nipy.bic.berkeley.edu/scipy_installers/tornado-3.2-cp27-none-macosx_10_6_intel.whl) for the [tornado](https://github.com/facebook/tornado) library:
 
-https://github.com/pypa/pip/pull/1465
+    /usr/lib/libSystem.B.dylib
 
+This library is present and ABI compatible for all of OSX versions 10.6 and
+higher.
 
-https://github.com/pypa/pip/pull/1465
+If you build a complicated Python extension it may link against some external
+libraries elsewhere on the system.  [scipy](https://github.com/scipy/scipy) is
+one example; it links to the gfortran runtime libraries, whereever it finds
+them.  Here's the output of ``delocate-listdeps --all`` for a scipy wheel
+built naively on a standard OSX 10.9 system using gfortran from homebrew:
 
+    /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate
+    /usr/lib/libSystem.B.dylib
+    /usr/lib/libstdc++.6.dylib
+    /usr/local/Cellar/gfortran/4.8.2/gfortran/lib/libgcc_s.1.dylib
+    /usr/local/Cellar/gfortran/4.8.2/gfortran/lib/libgfortran.3.dylib
+    /usr/local/Cellar/gfortran/4.8.2/gfortran/lib/libquadmath.0.dylib
 
+Again, the libraries in `/System` and `/usr/lib` will be present on OSX >=
+10.6, but of course the libraries in `/usr/local/Cellar/gfortran` will only be
+present if someone has installed gfortran via homebrew.  If I distribute this
+wheel, it will only work for someone who has installed these libraries.  The
+`delocate` utility can usually fix this by copying the dynamic libraries into
+the wheel and relinking the extensions.
 
-The Python version and Python ABI number ensure that extensions in the wheel can only be installed by Pythons with matching ABIs.
-https://mail.python.org/pipermail/distutils-sig/2014-March/023977.html
-[3] https://github.com/pypa/pip/pull/1465
-[4] http://legacy.python.org/dev/peps/pep-0425/#compressed-tag-sets
+## Other stuff that might happen but we haven't yet seen
 
-http://kerbin.bic.berkeley.edu/wheelhouse
-https://nipy.bic.berkeley.edu/scipy_installers/
+Some people have reported that binaries built with an earlier SDK (such as
+10.3) on a later OSX OS (such as 10.9) do not in fact work on earlier versions
+of OSX, as they should ([see comment on pip
+PR](https://github.com/pypa/pip/pull/1465#issuecomment-37094250)). I have not
+myself (MB) run into this problem with the 10.6 SDK. For safety, it is best to
+build binaries such as wheels on the same OSX versions as the SDK.  For
+example, if you are building wheels targeting the 10.6 SDK, try and build the
+wheels on a machine running 10.6. I don't know of any reports of problems
+using these binaries on later OSX versions.
+
+There was [some
+worry](https://github.com/pypa/pip/pull/1465#issuecomment-36954741) on a pip
+pull-request discussion that it might be possible to get Python confused with
+wheels built against different C++ runtime libraries.  Min RK [couldn't make
+this problem
+happen](https://github.com/pypa/pip/pull/1465#issuecomment-36958931) with
+test-cases, so we are currently working on the assumption that this is not an
+issue.
+
+## The answer is always the same - test
+
+If in doubt - test.  For example, put your wheels up on a server somewhere
+(e.g [Min RKs machine](http://kerbin.bic.berkeley.edu/wheelhouse), [the nipy
+server](https://nipy.bic.berkeley.edu/scipy_installers)) and then test the
+wheels with something like:
+
+    NIPY_URL=https://nipy.bic.berkeley.edu/scipy_installers
+    pip install --find-links $NIPY_URL tornado
+
+Do this in virtualenvs with different Pythons and on different OSX versions.
+If you run into trouble, let us know via the [Python Mac special interest
+group mailing
+list](https://www.python.org/community/sigs/current/pythonmac-sig) and we'll
+try to help.   At very least, we'd really like to know.
