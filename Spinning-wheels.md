@@ -43,7 +43,7 @@ into:
 
 The platform tag comes from the output of `python -c "import distutils.util;
 print(distutils.util.get_platform())"` on the platform *building* the wheel.
-I ([MB](http://matthew.dynevor.org) built the wheel
+I ([MB](http://matthew.dynevor.org)) built the wheel
 `numpy-1.8.0-cp27-none-macosx_10_6_intel.whl`. with Python 2.7 from a
 Python.org binary installer on an OSX 10.9 machine.  The OSX platform tag
 further breaks down to:
