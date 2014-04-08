@@ -15,6 +15,8 @@ request](https://github.com/pypa/pip/pull/1278)).
 Some projects that already have such wheels are:
 
 * [pyzmq](https://pypi.python.org/pypi/pyzmq/14.0.1)
+* [pymongo](https://pypi.python.org/pypi/pymongo)
+* [billiard](https://pypi.python.org/pypi/billiard)
 * [gnureadline](https://pypi.python.org/pypi/gnureadline/6.2.5)
 * [numpy](https://pypi.python.org/pypi/numpy)
 * [matplotlib](https://pypi.python.org/pypi/matplotlib)
