@@ -17,6 +17,7 @@ Some projects that already have such wheels are:
 * [pyzmq](https://pypi.python.org/pypi/pyzmq/14.0.1)
 * [gnureadline](https://pypi.python.org/pypi/gnureadline/6.2.5)
 * [numpy](https://pypi.python.org/pypi/numpy)
+* [matplotlib](https://pypi.python.org/pypi/matplotlib)
 
 ## Question: will pip give me a broken wheel?
 
