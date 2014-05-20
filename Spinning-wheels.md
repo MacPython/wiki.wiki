@@ -19,6 +19,7 @@ Some projects that already have such wheels are:
 * [billiard](https://pypi.python.org/pypi/billiard)
 * [gnureadline](https://pypi.python.org/pypi/gnureadline/6.2.5)
 * [numpy](https://pypi.python.org/pypi/numpy)
+* [scipy](https://pypi.python.org/pypi/scipy)
 * [matplotlib](https://pypi.python.org/pypi/matplotlib)
 
 ## Question: will pip give me a broken wheel?
