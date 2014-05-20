@@ -196,7 +196,7 @@ try to help.   At very least, we'd really like to know.
 
 As we've seen, the MacPython Python distributions are the best to build
 against, because they use the 10.6 SDK (and hence are compatible with OSX
-versions after 10.6) and they have dual architectures (i386 and x86\_64). This
+versions from 10.6) and they have dual architectures (i386 and x86\_64). This
 makes the resulting wheel compatible with system Python, homebrew and
 macports.
 
