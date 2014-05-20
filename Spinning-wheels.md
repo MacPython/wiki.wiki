@@ -190,3 +190,85 @@ If you run into trouble, let us know via the [Python Mac special interest
 group mailing
 list](https://www.python.org/community/sigs/current/pythonmac-sig) and we'll
 try to help.   At very least, we'd really like to know.
+
+## Practical example of building wheels for a project
+
+As we've seen, the MacPython Python distributions are the best to build
+against, because they use the 10.6 SDK (and hence are compatible with OSX
+versions after 10.6) and they have dual architectures (i386 and x86\_64). This
+makes the resulting wheel compatible with system Python, homebrew and
+macports.
+
+### Install MacPythons
+
+Install:
+
+* MacPython 2.7
+* MacPython 3.3
+* MacPython 3.4
+
+### Install pips
+
+For MacPython 2.7 and 3.3 you'll need an up-to-date pip (3.4 comes with pip):
+
+* Download `get-pip.py`
+* Install pip
+
+        export MACPIES=/Library/Frameworks/Python.framework/Versions
+        $MACPIES/2.7/bin/python get-pip.py
+        $MACPIES/3.3/bin/python3 get-pip.py
+
+See instructions at http://pip.readthedocs.org/en/latest/installing.html
+
+### Install wheel
+
+    $MACPIES/2.7/bin/pip install wheel
+    $MACPIES/3.3/bin/pip3 install wheel
+    $MACPIES/3.4/bin/pip3 install wheel
+
+### Build wheels
+
+Here I'm building wheels for `markupsafe`:
+
+    cd markupsafe
+    rm -rf build
+    $MACPIES/2.7/bin/python setup.py bdist_wheel
+    rm -rf build
+    $MACPIES/3.3/bin/python3 setup.py bdist_wheel
+    rm -rf build
+    $MACPIES/3.4/bin/python3 setup.py bdist_wheel
+
+You should now have three wheels in your distribution directory (usually
+`dist`).  In my case:
+
+    dist/MarkupSafe-0.23-cp27-none-macosx_10_6_intel.whl
+    dist/MarkupSafe-0.23-cp33-cp33m-macosx_10_6_intel.whl
+    dist/MarkupSafe-0.23-cp34-cp34m-macosx_10_6_intel.whl
+
+### Check wheels for external dependencies that need shipping
+
+    pip install delocate
+    delocate-listdeps dist/*.whl
+
+Markupsafe wheels have no dependencies outside the system library paths, so
+you get something like this:
+
+    dist/MarkupSafe-0.23-cp27-none-macosx_10_6_intel.whl:
+    dist/MarkupSafe-0.23-cp33-cp33m-macosx_10_6_intel.whl:
+    dist/MarkupSafe-0.23-cp34-cp34m-macosx_10_6_intel.whl:
+
+If your project does have some dependencies from the analysis above, then:
+
+    mkdir fixed_wheels
+    delocate-wheel -w fixed_wheels dist/*.whl
+
+Finally you might want to rename the wheels to express the fact that they will
+work on system Python and homebrew / macports for 10.9. For example, you might
+rename `MarkupSafe-0.23-cp27-none-macosx_10_6_intel.whl` to
+`MarkupSafe-0.23-cp27-none-macosx_10_6_intel.macosx_10_9_intel.macosx_10_9_x86_64.whl`.
+There's a script to do that in [this gist](https://gist.github.com/matthew-brett/51bdd3c817bd6541b950)
+
+### Upload to pypi
+
+Finally, you can upload these to pypi, and go green here:
+http://pythonwheels.com/
