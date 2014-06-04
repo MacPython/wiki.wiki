@@ -12,7 +12,7 @@ In the old days, pip would only install binary wheels on Windows.  But, on
 started installing matching binary wheels for OSX ([the relevant pull
 request](https://github.com/pypa/pip/pull/1278)).
 
-Some projects that already have such wheels are:
+Some popular projects that already have such wheels are:
 
 * [pyzmq](https://pypi.python.org/pypi/pyzmq/14.0.1)
 * [pymongo](https://pypi.python.org/pypi/pymongo)
@@ -21,6 +21,8 @@ Some projects that already have such wheels are:
 * [numpy](https://pypi.python.org/pypi/numpy)
 * [scipy](https://pypi.python.org/pypi/scipy)
 * [matplotlib](https://pypi.python.org/pypi/matplotlib)
+* [pandas](https://pypi.python.org/pypi/pandas)
+* [scikit-image](https://pypi.python.org/pypi/scikit-image)
 
 ## Question: will pip give me a broken wheel?
 
