@@ -185,7 +185,7 @@ issue.  Obviously it doesn't come up if you're not using C++.
 ## The answer is always the same - test
 
 If in doubt - test.  For example, put your wheels up on a server somewhere
-(e.g [Min RKs machine](http://kerbin.bic.berkeley.edu/wheelhouse), [the nipy
+(examples of this are [Min RKs machine](http://kerbin.bic.berkeley.edu/wheelhouse), [the nipy
 server](https://nipy.bic.berkeley.edu/scipy_installers)) and then test the
 wheels with something like:
 
