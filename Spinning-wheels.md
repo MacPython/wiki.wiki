@@ -23,6 +23,10 @@ Some popular projects that already have such wheels are:
 * [matplotlib](https://pypi.python.org/pypi/matplotlib)
 * [pandas](https://pypi.python.org/pypi/pandas)
 * [scikit-image](https://pypi.python.org/pypi/scikit-image)
+* [scikit-learn](https://pypi.python.org/pypi/scikit-learn)
+* [Pillow](https://pypi.python.org/pypi/Pillow)
+* [h5py](https://pypi.python.org/pypi/h5py)
+* [Cython](https://pypi.python.org/pypi/Cython)
 
 ## Question: will pip give me a broken wheel?
 
