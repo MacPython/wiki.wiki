@@ -119,7 +119,7 @@ between Pythons, Min Ragan-Kelley proposed that pip should recognize that
 prior SDKs match later OSX versions, and fat binaries should match sensible
 single architectures ([PR](https://github.com/pypa/pip/pull/1465) and
 [discussion](https://mail.python.org/pipermail/distutils-sig/2014-March/023977.html)).
-This may get accepted into mainline pip.
+This change was merged into pip on June 12 2014 - so pip releases after that should include this change.
 
 ## So - nothing can go wrong with OSX binary wheels?
 
