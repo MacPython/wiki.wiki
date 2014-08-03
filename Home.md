@@ -8,4 +8,4 @@ This is a wiki for all things Mac and Python
 
 * [[Building 3rd party Dependencies]]
 
-* [[Which Python for OSX|Which Python]]
+* [[Why you shouldn't use system Python|Which Python]]

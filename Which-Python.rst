@@ -6,14 +6,14 @@ OSX comes with a version of Python installed at `/usr/bin/python`.  We'll call
 this "system Python".
 
 There are a variety of guides for working with Python on OSX (see list below),
-and all of them suggest installing another Python:
+and all of them suggest installing another Python to work with:
 
 * `Python.org <https://www.python.org/download/mac>`_
 * `Python guide OSX install`_
 * `MacPython wiki Python distributions`_
 * `Hacker codex advice for Python setup`_
 
-So - why do these guides suggest using Python other than the one that comes
+So - why do these guides suggest using a Python other than the one that comes
 installed on OSX by default?
 
 There are various problems with system Python:
