@@ -1,29 +1,20 @@
-#####################
-Which Python for OSX?
-#####################
+############################################
+Why you should not use system Python for OSX
+############################################
 
 OSX comes with a version of Python installed at `/usr/bin/python`.  We'll call
 this "system Python".
 
 There are a variety of guides for working with Python on OSX (see list below),
-and all of them suggest installing another Python.
-
-Here is are some guides to installing Python on OSX:
+and all of them suggest installing another Python:
 
 * `Python.org <https://www.python.org/download/mac>`_
 * `Python guide OSX install`_
 * `MacPython wiki Python distributions`_
 * `Hacker codex advice for Python setup`_
 
-The standard options for another Python in these guides are:
-
-* Python installed from a Python.org binary installer. Call this MacPython_
-* Python installed via Homebrew_
-* Python installed via MacPorts_
-
-*********************************
-Why not use system Python on OSX?
-*********************************
+So - why do these guides suggest using Python other than the one that comes
+installed on OSX by default?
 
 There are various problems with system Python:
 
@@ -89,7 +80,6 @@ Apple presumably chose this setup because they use Python for system tasks,
 and they want to be able to depend on working versions of the packages
 installed in Extras/lib.  This is another reason to prefer another Python for
 your daily Python work.
-
 
 .. _MacPython: https://www.python.org/download/mac
 .. _homebrew: http://brew.sh
