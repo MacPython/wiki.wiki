@@ -6,7 +6,7 @@ OSX comes with a version of Python installed at `/usr/bin/python`.  We'll call
 this "system Python".
 
 There are a variety of guides for working with Python on OSX (see list below),
-and all of them suggest installing another Python to work with:
+and all of them suggest installing another Python:
 
 * `Python.org <https://www.python.org/download/mac>`_
 * `Python guide OSX install`_
@@ -24,7 +24,7 @@ There are various problems with system Python:
   date with features and security fixes.
 * Updating OSX has the potential to change or break any updates you have made
   to the Python installation, including installation of Python packages.
-* System Python has an unusual setup for some Python packages that make it
+* System Python has an unusual setup for some Python packages that makes it
   much more difficult to upgrade these packages
 
 ***************************************
