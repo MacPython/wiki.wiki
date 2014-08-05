@@ -1,4 +1,4 @@
-[Wheels](http://legacy.python.org/dev/peps/pep-0425) are the new standard
+[Wheels](http://legacy.python.org/dev/peps/pep-0427/) are the new standard
 binary installation format for Python.
 
 Many projects provide wheels now : http://pythonwheels.com
