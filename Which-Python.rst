@@ -8,7 +8,7 @@ this "system Python".
 There are a variety of guides for working with Python on OSX (see list below),
 and all of them suggest installing another Python:
 
-* `Python.org <https://www.python.org/download/mac>`_
+* `Python.org Python for OSX <https://www.python.org/download/mac>`_
 * `Python guide OSX install`_
 * `MacPython wiki Python distributions`_
 * `Hacker codex advice for Python setup`_
@@ -60,21 +60,16 @@ Here is the module search path for system Python::
     /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/PyObjC
     /Library/Python/2.7/site-packages
 
-
 The interesting entry is
 `/System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python`
 because this entry is specific to system Python.  Call this path
-"Extras/lib". This directory contains some Python packages. On my OSX 10.9.4
-system the directory contains a version of the numerical packages numpy_,
-scipy_ and matplotlib_ and other useful packages for using the web, including
-twisted_.
+"Extras/lib". On a standard OSX 10.9 machine this directory contains some Python packagesincluding the numerical packages numpy_, scipy_ and matplotlib_ and other useful web packages including twisted_.
 
 If you, the user, install new packages in system Python, the packages will get
 written to `/Library/Python/2.7/site-packages`.  As you can see from the path
 listing above, your newly installed package will therefore be lower in the
 Python module path than the packages in Extras/lib.  That means that if you
-try to install a new version of - say - numpy into system Python, the package
-will be installed, but system Python will continue to use its own version.
+try to install a new version of one of the packages in Extras/lib into system Python, system Python will ignore the version you installed and continue to use the version in Extras/lib.
 
 Apple presumably chose this setup because they use Python for system tasks,
 and they want to be able to depend on working versions of the packages
