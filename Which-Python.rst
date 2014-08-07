@@ -9,7 +9,7 @@ There are a variety of guides for working with Python on OSX (see list below),
 and all of them suggest installing another Python:
 
 * `Python.org Python for OSX <https://www.python.org/download/mac>`_
-* `Python guide OSX install`_
+* `"Python guide" OSX install`_
 * `MacPython wiki Python distributions`_
 * `Hacker codex advice for Python setup`_
 
@@ -63,7 +63,7 @@ Here is the module search path for system Python::
 The interesting entry is
 `/System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python`
 because this entry is specific to system Python.  Call this path
-"Extras/lib". On a standard OSX 10.9 machine this directory contains some Python packagesincluding the numerical packages numpy_, scipy_ and matplotlib_ and other useful web packages including twisted_.
+"Extras/lib". On a standard OSX 10.9 machine this directory contains some Python packages including the numerical packages numpy_, scipy_ and matplotlib_ and other useful web packages including twisted_.
 
 If you, the user, install new packages in system Python, the packages will get
 written to `/Library/Python/2.7/site-packages`.  As you can see from the path
