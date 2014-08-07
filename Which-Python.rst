@@ -81,7 +81,7 @@ your daily Python work.
 .. _MacPorts: https://www.macports.org
 .. _Python 2 using Mac: https://docs.python.org/2/using/mac.html
 .. _Python 3 using Mac: https://docs.python.org/3/using/mac.html
-.. _Python Guide OSX install: http://docs.python-guide.org/en/latest/starting/install/osx
+.. _"Python Guide" OSX install: http://docs.python-guide.org/en/latest/starting/install/osx
 .. _MacPython wiki: https://wiki.python.org/moin/MacPython
 .. _MacPython wiki Python distributions: https://wiki.python.org/moin/MacPython/PythonDistributionsForMac
 .. _Hacker Codex advice for Python setup: http://hackercodex.com/guide/python-development-environment-on-mac-osx
