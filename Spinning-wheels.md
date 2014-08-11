@@ -280,3 +280,10 @@ There's a script to do that in [this gist](https://gist.github.com/matthew-brett
 Finally, you can upload these to pypi, maybe using
 [twine](https://pypi.python.org/pypi/twine). Then you will go green here:
 http://pythonwheels.com/
+
+## Automating wheel builds with travis
+
+We (the MacPython organization) support some other projects building OSX
+wheels using travis-ci.org; feel free to contact us if you'd like help too.
+
+See [[Wheel building]] for details.
