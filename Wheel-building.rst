@@ -55,6 +55,14 @@ output something like::
 which you can put back into the ``.travis.yml`` file, replacing the current
 ``api_key`` section.
 
+**************
+Upload to pypi
+**************
+
+When the wheels are available in the Rackspace container, you can upload these
+using the ``wheel-upload`` script in the `terryfy repo
+<https://github.com/MacPython/terryfy>`_.
+
 *********************
 The Rackspace account
 *********************
