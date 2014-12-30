@@ -110,7 +110,7 @@ without problem.
 
 Python.org wheels are safe to distribute because:
 
-1. pip will only install the wheel into a Python.org Python by default and
+1. pip < 6.0 will only install the wheel into a Python.org Python by default and
 2. The architecture and SDK versions are in fact compatible with system
    Python, homebrew Python and macports Python.
 
@@ -119,7 +119,8 @@ between Pythons, Min Ragan-Kelley proposed that pip should recognize that
 prior SDKs match later OSX versions, and fat binaries should match sensible
 single architectures ([PR](https://github.com/pypa/pip/pull/1465) and
 [discussion](https://mail.python.org/pipermail/distutils-sig/2014-March/023977.html)).
-This change was merged into pip on June 12 2014 - so pip releases after that should include this change.
+This change was merged into the pip master branch on June 12 2014 and was
+released as part of pip 6.0.
 
 ## So - nothing can go wrong with OSX binary wheels?
 
