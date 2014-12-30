@@ -270,11 +270,14 @@ If your project does have some dependencies from the analysis above, then:
     mkdir fixed_wheels
     delocate-wheel -w fixed_wheels dist/*.whl
 
-Finally you might want to rename the wheels to express the fact that they will
+Finally, if you want to make the wheel installable on any platform by pip < 6.0,
+you might want to rename the wheels to express the fact that they will
 work on system Python and homebrew / macports for 10.9. For example, you might
 rename `MarkupSafe-0.23-cp27-none-macosx_10_6_intel.whl` to
 `MarkupSafe-0.23-cp27-none-macosx_10_6_intel.macosx_10_9_intel.macosx_10_9_x86_64.whl`.
 There's a script to do that in [this gist](https://gist.github.com/matthew-brett/51bdd3c817bd6541b950)
+
+This renaming is no longer required with pip >= 6.0.
 
 ### Upload to pypi
 
