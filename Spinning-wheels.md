@@ -68,7 +68,7 @@ was building for. In this case I was building for a Python.org binary, and
 that Python.org binary gave `macosx-10.6-intel` from distutils
 `get_platform()`.
 
-At the moment, for pip to accept the wheel as matching its own platform,
+Up until pip 6.0, for pip to accept the wheel as matching its own platform,
 these values have to match exactly.  Meaning, that the Python running pip on
 the installing machine has to have a value from
 ``distutils.util.get_platform()`` that matches ``macosx_10_6_intel`` exactly
@@ -93,8 +93,8 @@ Python have the SDK for the OSX they are installing on, and x86_64
 architecture only.
 
 This tells us two things. First - wheels built with Python.org Python will
-have platform tags that *only* match other Python.org Python installations.
-So, at the moment, pip won't install them into system Python (wrong SDK) or
+have platform tags that *only* match other Python.org Python installations, for pip < 6.0.
+So, for pip < 6.0, pip won't install them into system Python (wrong SDK) or
 homebrew or macports Python (wrong SDK and different architecture).  Second,
 the Python.org wheels will in fact have the correct architecture and
 compatible SDK for all the other Pythons listed.  Why?  Because having a fat
