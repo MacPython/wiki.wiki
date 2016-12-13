@@ -28,7 +28,7 @@ Your options at that point are:
 Build tags
 **********
 
-`Build tags <https://www.python.org/dev/peps/pep-0425/#use`_ are a
+`Build tags <https://www.python.org/dev/peps/pep-0425/#use>`_ are a
 little-known feature of release filenames that allow you to change the
 filenames of pypi release files, without changing the version number.
 
