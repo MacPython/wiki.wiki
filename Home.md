@@ -9,3 +9,4 @@ This is a wiki for all things Mac and Python
 * [[Building 3rd party Dependencies]]
 * [[Why you shouldn't use system Python|Which Python]]
 * [[Build Tags]]
+* [[Managing Rackspace]]
