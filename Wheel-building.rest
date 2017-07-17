@@ -3,7 +3,7 @@ MacPython OSX wheel building
 ############################
 
 The MacPython organization houses some repositories that projects use for
-building OSX wheels.
+building OSX, Linux and Windows wheels.
 
 * matplotlib-wheels_
 * scikit-learn-wheels_
@@ -12,9 +12,11 @@ building OSX wheels.
 How the build repos work
 ************************
 
-The repos work via travis-ci_.  Triggering a build via the travis-ci web
-interface or a commit to the repo causes the ``.travis.yml`` file to be run,
-executing these steps:
+The repos work via continuous integration services travis-ci_ (covering
+Mac and Linux) and appveyor_ (for Windows).
+
+Triggering a build via the travis-ci web interface or a commit to the
+repo causes the ``.travis.yml`` file to be run, executing these steps:
 
 * download and install of Python.org Python (see [[Spinning Wheels]])
 * build of a standard OSX wheel (however the project defines 'standard')
@@ -22,6 +24,10 @@ executing these steps:
 * tests using the project's standard testing procedure
 * upload of built wheel to a Rackspace container pointed to by
   http://wheels.scikit-image.org
+
+Likewise building the Windows wheels can be triggered via the appveyor 
+website or a commit to the repository, which causes the ``appveyor.yml``
+file to be executed on a virtual machine.
 
 ***************
 The upload step
@@ -54,6 +60,17 @@ output something like::
 
 which you can put back into the ``.travis.yml`` file, replacing the current
 ``api_key`` section.
+
+Similarly for your ``appveyor.yml`` file you also need to provide an API key
+under ``environment:``, ``global:``, as in the `scikit-learn-wheels configuration
+<https://github.com/MacPython/scikit-learn-wheels/blob/master/appveyor.yml>`_::
+
+    environment:
+      global:
+        WHEELHOUSE_UPLOADER_USERNAME: sklearn-appveyor
+        WHEELHOUSE_UPLOADER_SECRET:
+          secure: P1/NpWGueg+26XlcS0P6kIKO1KbRw67S6ltwEjxb+vgf0F+zfNT6FRaMPKfHSXiR
+
 
 **************
 Upload to pypi
@@ -95,6 +112,7 @@ See [[Managing Rackspace]].
 
 .. _matplotlib-wheels: https://github.com/MacPython/matplotlib-wheels
 .. _scikit-learn-wheels: https://github.com/MacPython/scikit-learn-wheels
+.. _appveyor: https://www.appveyor.com/
 .. _travis-ci: http://travi-ci.org
 .. _travis encryption keys: http://docs.travis-ci.com/user/encryption-keys
 .. _travis command line client: https://github.com/travis-ci/travis.rb
