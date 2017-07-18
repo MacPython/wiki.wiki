@@ -77,7 +77,7 @@ Upload to pypi
 **************
 
 When the wheels are available in the Rackspace container, you can upload these
-using the ``wheel-upload`` script in the `terryfy repo
+using the ``wheel-uploader`` script in the `terryfy repo
 <https://github.com/MacPython/terryfy>`_.
 
 *********************
