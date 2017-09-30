@@ -2,8 +2,20 @@
 Fixing pypi releases with build tags
 ####################################
 
-Pypi runs on a `Content Delivery Network
-<https://en.wikipedia.org/wiki/Content_delivery_network>`_ (CDN).
+**************************************************
+You can't overwrite files already uploaded to PyPI
+**************************************************
+
+If you upload files to PyPI, and then you find that the files are broken in
+some way, you will soon find that PyPI will not let you do that, complaining
+that there is already a file with the given filename.
+
+********************************
+Maybe because PyPI runs on a CDN
+********************************
+
+One reason that might be the case, is because PyPI runs on a `Content Delivery
+Network <https://en.wikipedia.org/wiki/Content_delivery_network>`_ (CDN).
 
 When you upload your files to pypi, it spreads copies of these files out to
 the CDN.  That is one of the reasons that pypi does not allow you to upload a
@@ -12,6 +24,10 @@ spread out across the CDN, it would take time for the new contents to replace
 the old, meaning that, at least for a while, there would be two different
 versions of the same file available on the CDN, depending on time and on which
 part of the CDN you happened to be downloading from.
+
+********************************************************
+CDN or no, how do I to fix files uploaded for a release?
+********************************************************
 
 The upshot is - if you make a release, and upload files for that release, and
 then find that you made a mistake, you cannot upload new files with the same
@@ -29,8 +45,8 @@ Build tags
 **********
 
 `Build tags <https://www.python.org/dev/peps/pep-0425/#use>`_ are a
-little-known feature of release filenames that allow you to change the
-filenames of pypi release files, without changing the version number.
+little-known feature of wheel filenames that allow you to change the filenames
+of PyPI wheel files, without changing the version number.
 
 For example, here is a wheel filename with no build tag::
 
