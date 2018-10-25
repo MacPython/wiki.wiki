@@ -76,21 +76,20 @@ the installing machine has to have a value from
 
 Here are some values of ``distutils.util.get_platform()`` for different Pythons on OSX:
 
-| Python source | Python version | OSX version | ``get_platform()`` |
-| --------------|----------------|-------------|--------------------|
-| Python.org    | 2.7            | 10.9        | macosx-10.6-intel  |
-| System Python | 2.7            | 10.9        | macosx-10.9-intel  |
-| Macports      | 2.7            | 10.9        | macosx-10.9-x86\_64 |
-| Homebrew      | 2.7            | 10.9        | macosx-10.9-x86\_64 |
-| Python.org    | 3.4            | 10.9        | macosx-10.6-intel  |
-| Python.org    | 2.7            | 10.7        | macosx-10.6-intel  |
-| System Python | 2.7            | 10.7        | macosx-10.7-intel  |
+| Python source | Python version | OSX version    | ``get_platform()`` |
+| --------------|----------------|----------------|--------------------|
+| Python.org    | 3.7            | 10.6+ or 10.9+ | macosx-10.9-intel or macosx-10.6-intel (64 bit only on 10.9) |
+| Python.org    | 2.7 ... 3.6    | 10.6+          | macosx-10.6-intel  |
+| System Python | 2.7            | 10.x           | macosx-10.x-intel (always matches) |
+| Macports      | 2.7 ...3.7     | 10.x           | macosx-10.x-x86\_64 (matches latest install) |
+| Homebrew      | 2.7 ... 3.7    | 10.x           | macosx-10.x-x86\_64 (matches latest install) |
+| Anaconda      | 2.7 ... 3.7    | 10.9+          | macosx-10.7-x86\_64 |
 
-You get the idea.  Python.org Pythons all use the 10.6 SDK, and have fat
-(x86\_64 and i386) architecture in them.  System Pythons use the SDK for the
+You get the idea.  Python.org Pythons used to use the 10.6 SDK, and have fat
+(x86\_64 and i386) architecture in them; since 3.7 they also provide a 10.9 SDK and x86\_64 only version.  System Pythons use the SDK for the
 OSX they ship with, and also have fat architecture.  Homebrew and Macports
-Python have the SDK for the OSX they are installing on, and x86_64
-architecture only.
+Python have the SDK for the OSX they were first installed / last updated on, and x86_64
+architecture only. Anaconda uses a uniform minimum (currently reported as 10.7, even though they claim 10.9+ support only).
 
 This tells us two things. First - wheels built with Python.org Python will
 have platform tags that *only* match other Python.org Python installations, for pip < 6.0.
@@ -105,6 +104,8 @@ this to yourself by renaming the wheel above to - for example -
 `numpy-1.8.0-cp27-none-macosx_10_9_x86_64.whl` and then installing into a
 homebrew python on OSX 10.9.  Sure enough, it installs, imports and tests
 without problem.
+
+Warning: Apple is removing support for stdlibc++ after 5 years of depreciation; this means that packages with C++ in them that are built with anything older than a 10.9 target may not work on the most recent macOS versions, like 10.14.
 
 ## Answer: no, pip will be very careful to give you a matching wheel
 
