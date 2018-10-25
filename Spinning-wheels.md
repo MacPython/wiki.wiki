@@ -202,38 +202,25 @@ try to help.   At very least, we'd really like to know.
 
 ## Practical example of building wheels for a project
 
-As we've seen, the MacPython Python distributions are the best to build
+As we've seen, the Python.org Python distributions are the best to build
 against, because they use the 10.6 SDK (and hence are compatible with macOS
 versions from 10.6) and they have dual architectures (i386 and x86\_64). This
 makes the resulting wheel compatible with system Python, homebrew and
 macports.
 
-### Install MacPythons
+### Install Python.org Pythons
 
 Install:
 
-* MacPython 2.7
-* MacPython 3.3
-* MacPython 3.4
-
-### Install pips
-
-For MacPython 2.7 and 3.3 you'll need an up-to-date pip (3.4 comes with pip):
-
-* Download `get-pip.py`
-* Install pip
-
-        export MACPIES=/Library/Frameworks/Python.framework/Versions
-        $MACPIES/2.7/bin/python get-pip.py
-        $MACPIES/3.3/bin/python3 get-pip.py
-
-See instructions at http://pip.readthedocs.org/en/latest/installing.html
+* Python.org Python 2.7
+* Python.org Python 3.6
+* Dual-architecture Python.org Python 3.7
 
 ### Install wheel
 
     $MACPIES/2.7/bin/pip install wheel
-    $MACPIES/3.3/bin/pip3 install wheel
-    $MACPIES/3.4/bin/pip3 install wheel
+    $MACPIES/3.6/bin/pip3 install wheel
+    $MACPIES/3.7/bin/pip3 install wheel
 
 ### Build wheels
 
@@ -243,16 +230,16 @@ Here I'm building wheels for `markupsafe`:
     rm -rf build
     $MACPIES/2.7/bin/python setup.py bdist_wheel
     rm -rf build
-    $MACPIES/3.3/bin/python3 setup.py bdist_wheel
+    $MACPIES/3.6/bin/python3 setup.py bdist_wheel
     rm -rf build
-    $MACPIES/3.4/bin/python3 setup.py bdist_wheel
+    $MACPIES/3.7/bin/python3 setup.py bdist_wheel
 
 You should now have three wheels in your distribution directory (usually
 `dist`).  In my case:
 
     dist/MarkupSafe-0.23-cp27-none-macosx_10_6_intel.whl
-    dist/MarkupSafe-0.23-cp33-cp33m-macosx_10_6_intel.whl
-    dist/MarkupSafe-0.23-cp34-cp34m-macosx_10_6_intel.whl
+    dist/MarkupSafe-0.23-cp36-cp36m-macosx_10_6_intel.whl
+    dist/MarkupSafe-0.23-cp37-cp37m-macosx_10_6_intel.whl
 
 ### Check wheels for external dependencies that need shipping
 
@@ -263,8 +250,8 @@ Markupsafe wheels have no dependencies outside the system library paths, so
 you get something like this:
 
     dist/MarkupSafe-0.23-cp27-none-macosx_10_6_intel.whl:
-    dist/MarkupSafe-0.23-cp33-cp33m-macosx_10_6_intel.whl:
-    dist/MarkupSafe-0.23-cp34-cp34m-macosx_10_6_intel.whl:
+    dist/MarkupSafe-0.23-cp36-cp36m-macosx_10_6_intel.whl:
+    dist/MarkupSafe-0.23-cp37-cp37m-macosx_10_6_intel.whl:
 
 If your project does have some dependencies from the analysis above, then:
 
