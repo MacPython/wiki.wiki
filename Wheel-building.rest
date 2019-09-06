@@ -113,7 +113,7 @@ See [[Managing Rackspace]].
 .. _matplotlib-wheels: https://github.com/MacPython/matplotlib-wheels
 .. _scikit-learn-wheels: https://github.com/MacPython/scikit-learn-wheels
 .. _appveyor: https://www.appveyor.com/
-.. _travis-ci: http://travi-ci.org
+.. _travis-ci: https://travis-ci.com
 .. _travis encryption keys: http://docs.travis-ci.com/user/encryption-keys
 .. _travis command line client: https://github.com/travis-ci/travis.rb
 .. _rackspace cloud files: http://www.rackspace.com/cloud/files
