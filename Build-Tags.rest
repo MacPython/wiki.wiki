@@ -2,12 +2,19 @@
 Fixing pypi releases with build tags
 ####################################
 
+*******
+Summary
+*******
+
+Fix broken wheels that you have already uploaded to PyPI by making a fixed wheel, and adding a build tag to the filename of the fixed wheel.
+
 **************************************************
 You can't overwrite files already uploaded to PyPI
 **************************************************
 
 If you upload files to PyPI, and then you find that the files are broken in
-some way, you will soon find that PyPI will not let you do that, complaining
+some way, you will probably want to replace the broken files with better ones.
+You will soon find that PyPI will not let you do that, complaining
 that there is already a file with the given filename.
 
 ********************************
@@ -18,8 +25,8 @@ One reason that might be the case, is because PyPI runs on a `Content Delivery
 Network <https://en.wikipedia.org/wiki/Content_delivery_network>`_ (CDN).
 
 When you upload your files to pypi, it spreads copies of these files out to
-the CDN.  That is one of the reasons that pypi does not allow you to upload a
-file with a filename you have used before on pypi.  Because the content is
+the CDN.  Imagine you could upload a
+file with the same filename to pypi.  Because the content is
 spread out across the CDN, it would take time for the new contents to replace
 the old, meaning that, at least for a while, there would be two different
 versions of the same file available on the CDN, depending on time and on which
@@ -79,6 +86,16 @@ course pip will find the files with the highest build tag.
 
 For safety, I (MB) recommend removing the old broken files from pypi, after
 you have uploaded the fixed files with a build tag.
+
+***********
+In practice
+***********
+
+Although it is somewhere between good to essential to automate wheel builds, I have not tried to automate adding build tags to the wheel filenames.   I have rarely had to use build tags, but when I did, I built the wheels in the usual way, with the usual filenames,  downloaded the wheels to my local machine, added the build tags with the script below, and then uploaded the files to PyPI.
+
+****************************
+Script for adding build tags
+****************************
 
 See: `add_build.py
 <https://gist.github.com/matthew-brett/1b2e76d0f4993c1ff6c1ed4d16a7384d>`_ for
