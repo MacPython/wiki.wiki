@@ -71,11 +71,9 @@ that Python.org binary gave `macosx-10.6-intel` from distutils
 For pip to accept the wheel as matching its own platform, the platform value
 has to be compatible with your version of Python and macOS.  So, pip will
 accept wheels specifying `10_6_intel` for any version of macOS >= 10.6, with
-any of i386 or x86_64 or dual-architecture Python.   Pip will accept a wheel
-with platform tags `10_12_x86_64` only on macOS >= 10.12, and for a Python
-that has single architecture `x86_64`.  In particular, Pip will not install
-this wheel if you are using a dual architecture Python.  Most Python.org
-Pythons and system Python are dual architecture.
+any of i386 or x86_64 or dual-architecture Python. Pip will accept a wheel
+with platform tags 10_12_x86_64 only on macOS >= 10.12, on either
+dual-architecture or single-architecture x86_64 Python.
 
 The table below has some values of ``distutils.util.get_platform()`` for
 different Pythons on macOS.
