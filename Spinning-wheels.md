@@ -269,14 +269,11 @@ wheels using travis-ci.org; feel free to contact us if you'd like help too.
 
 See [[Wheel building]] for details.
 
-## Lying about your wheel compability
+## Changing your wheel compatibility
 
 At time of writing this paragraph, macOS 10.6 was long since end of life, and
 there are a very small number of installations in the wild as old as macOS
 10.9.
-
-Although system Python continues to be dual architecture, there are very few
-users of Python on Mac that run Python using the 32-bit bit architecture.
 
 It can be tiresome to build wheels with the very old 10.6 SDK, including the
 problems with C++ noted above.  It is often annoying to build wheels with
@@ -289,13 +286,6 @@ As a result, it has become fairly common for people to build wheels with the
 export MACOSX_DEPLOYMENT_TARGET=10.9
 ```
 
-before you do your build.  You may end up with wheels that claim 10.6
-compatibility, but there is very little chance that this claim will be tested,
-as there are virtually no systems running macOS < 10.9.  As result, some wheel
-authors accept this white lie about their compatibility.
-
-Similarly, you may want to build 64-bit only binaries, but allow your wheel
-name to claim dual-architecture compatibility.  This allows your wheel to work
-for all system and Python.org Pythons, and you will only be caught out on the
-tiny, perhaps empty set of people running dual architecture Python in 32-bit
-mode.
+before you do your build. Since wheel 0.34.0, this will produce a wheel whose
+platform tag matches either this macOS version, or the minimum of any libraries
+that your wheel pulls in, whichever is later.
