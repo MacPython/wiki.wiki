@@ -1,7 +1,12 @@
-##############################
-Managing the Rackspace account
-##############################
+#########################################
+Managing the Rackspace account (obsolete)
+#########################################
 
+.. note::
+
+  
+  **Rackspace no longer makes these assets available to us**
+  
 The Rackspace account belongs to the scikit-learn team.  Rackspace donated
 these resources to the scikit-learn team, and Olivier Grisel kindly let us use
 them.
